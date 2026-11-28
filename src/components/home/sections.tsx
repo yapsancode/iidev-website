@@ -20,8 +20,8 @@ export function HomeHero() {
       <SiteBar />
 
       <div className="wrap hero-body">
-        <h1 className="display hero-sentence" data-rise>
-          What still runs on spreadsheets and follow-up messages?
+        <h1 className="display hero-sentence" lang="ms" data-rise>
+          Ada bisnes sendiri, and penat buat manual?
         </h1>
         <div className="hero-foot">
           <p data-rise style={order(1)}>
