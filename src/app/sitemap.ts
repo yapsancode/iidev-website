@@ -1,71 +1,29 @@
-import { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site-config";
+import { type MetadataRoute } from "next";
+import { absoluteUrl } from "@/lib/site-config";
+import { localePath } from "@/lib/locale";
 
-const BASE_URL = SITE_URL;
+const pages = [
+  ["/", 1],
+  ["/services", 0.9],
+  ["/about", 0.8],
+  ["/services/website-audit", 0.8],
+  ["/services/web-presence", 0.8],
+  ["/services/search-ready", 0.8],
+  ["/services/growth-retainer", 0.8],
+  ["/services/business-os", 0.8],
+  ["/concept", 0.6],
+  ["/privacy", 0.2],
+] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-
-  return [
-    {
-      url: BASE_URL,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 1.0,
-    },
-    {
-      url: `${BASE_URL}/about`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/services`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/services/website-audit`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/services/web-presence`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/services/search-ready`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/services/growth-retainer`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/services/business-os`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/concept`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${BASE_URL}/privacy`,
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.2,
-    },
-  ];
+  return pages.flatMap(([path, priority]) => {
+    const ms = absoluteUrl(path);
+    const en = absoluteUrl(localePath(path, "en"));
+    return [ms, en].map(url => ({
+      url, priority, lastModified,
+      changeFrequency: path === "/privacy" ? "yearly" as const : "monthly" as const,
+      alternates: { languages: { ms, en, "x-default": ms } },
+    }));
+  });
 }

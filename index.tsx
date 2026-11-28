@@ -1,4 +1,4 @@
-import App from '@/app/page';
+import { HomeContent } from '@/components/site/HomeContent';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 
@@ -10,6 +10,6 @@ if (!rootElement) {
 const root = ReactDOM.createRoot(rootElement);
 root.render(
   <React.StrictMode>
-    <App />
+    <HomeContent locale="ms" />
   </React.StrictMode>
 );

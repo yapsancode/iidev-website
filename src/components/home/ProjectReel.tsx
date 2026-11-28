@@ -17,7 +17,7 @@ const order = (i: number) => ({ "--i": i }) as CSSProperties;
  * Phones and touch screens have no pointer to follow, so each row shows its
  * own small stage instead (home.css decides which one shows).
  */
-export function ProjectReel({ projects }: { projects: Project[] }) {
+export function ProjectReel({ projects, newTabLabel }: { projects: Project[]; newTabLabel: string }) {
   const host = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
@@ -134,7 +134,7 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="link reel-link"
-                    aria-label={`${main.label} (opens in a new tab)`}
+                    aria-label={`${main.label} (${newTabLabel})`}
                   >
                     {main.label}
                   </Link>

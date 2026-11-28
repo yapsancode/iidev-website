@@ -158,6 +158,21 @@ export const timelineLabels: Record<TimelineBand, string> = {
   exploring: "Just exploring",
 };
 
+export const enquiryOptions = {
+  en: { budget: budgetLabels, timeline: timelineLabels },
+  ms: {
+    budget: { ...budgetLabels, under_1k: "Bawah RM1,000", not_sure: "Belum pasti" },
+    timeline: {
+      under_2_weeks: "Dalam 2 minggu",
+      one_month: "Dalam sebulan",
+      "1_3_months": "1–3 bulan",
+      "3_6_months": "3–6 bulan",
+      "6_plus_months": "6 bulan ke atas",
+      exploring: "Baru nak tengok pilihan",
+    },
+  },
+};
+
 export const statusLabels: Record<LeadStatus, string> = {
   new: "New",
   contacted: "Contacted",

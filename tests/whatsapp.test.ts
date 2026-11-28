@@ -19,4 +19,20 @@ describe("WhatsApp handoff", () => {
     expect(decoded).toContain("RM3,000–6,000");
     expect(decoded).toContain("appointment bookings");
   });
+
+  it("uses BM labels for a BM handoff and preserves the visitor's own wording", () => {
+    const url = buildWhatsAppUrl({
+      submissionId: "d9428888-122b-4f1f-a6c1-1f593d12bdef",
+      fullName: "Aina",
+      whatsapp: "+60123456789",
+      budget: "not_sure",
+      timeline: "one_month",
+      enquiry: "Nak automate booking & follow up.",
+    }, "ms");
+    const message = new URL(url).searchParams.get("text");
+    expect(message).toContain("Saya Aina.");
+    expect(message).toContain("Bajet: Belum pasti");
+    expect(message).toContain("Dalam sebulan");
+    expect(message).toContain("Nak automate booking & follow up.");
+  });
 });

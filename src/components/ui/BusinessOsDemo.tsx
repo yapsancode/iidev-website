@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  createContext,
+  useContext,
   useReducer,
   useState,
   type Dispatch,
@@ -22,10 +24,11 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
+import type { Locale } from "@/lib/locale";
 import { cn } from "@/lib/utils";
 import {
   BUSINESS_IDS,
-  DEMO_PRESETS,
+  getDemoPresets,
   amountOwedBy,
   amountToCollect,
   formatRM,
@@ -58,11 +61,18 @@ const TAB_ICONS: Record<TabId, LucideIcon> = {
   bookings: CalendarCheck,
 };
 
-const STATUS_LABELS: Record<BillStatus, string> = {
+const EN_STATUS_LABELS: Record<BillStatus, string> = {
   quote: "Quotation",
   unpaid: "Unpaid",
   overdue: "Overdue",
   paid: "Paid",
+};
+
+const MS_STATUS_LABELS: Record<BillStatus, string> = {
+  quote: "Quotation",
+  unpaid: "Belum bayar",
+  overdue: "Overdue",
+  paid: "Dah bayar",
 };
 
 const STATUS_STYLES: Record<BillStatus, string> = {
@@ -78,6 +88,66 @@ const ALERT_DOTS: Record<DemoAlert["tone"], string> = {
   blue: "bg-indigo-500",
 };
 
+const DemoLocale = createContext<Locale>("en");
+const demoCopy = {
+  en: {
+    sample: "Sample data",
+    updated: "updated",
+    label: "A sample system you can try",
+    business: "I run a",
+    device: "Show it on a",
+    phone: "Phone",
+    computer: "Computer",
+    try: "Try this:",
+    reset: "Start again",
+    collected: "Collected today",
+    remaining: "Still to collect",
+    needs: "Needs attention",
+    clear: "All clear. Nothing needs you right now.",
+    customers: "Customers",
+    allPaid: "All paid",
+    stock: "Stock",
+    bookings: "Today's bookings",
+    low: "Running low",
+    out: "Sold out",
+    sell: "Sell 1",
+    restock: "Restock",
+    makeBill: "Make invoice",
+    pay: "Mark as paid",
+    done: "Done",
+    finish: "Mark done",
+    empty: "Nothing here is real. Tap anything."
+  },
+  ms: {
+    sample: "Data contoh",
+    updated: "dikemas kini",
+    label: "Cuba contoh sistem bisnes",
+    business: "Saya urus",
+    device: "Papar dekat",
+    phone: "Telefon",
+    computer: "Komputer",
+    try: "Cuba ni:",
+    reset: "Mula semula",
+    collected: "Kutipan hari ni",
+    remaining: "Belum diterima",
+    needs: "Perlu tindakan",
+    clear: "Dah settle semua untuk sekarang.",
+    customers: "Customer",
+    allPaid: "Dah bayar semua",
+    stock: "Stok",
+    bookings: "Booking hari ni",
+    low: "Dah nak habis",
+    out: "Dah habis",
+    sell: "Jual 1",
+    restock: "Tambah stok",
+    makeBill: "Buat invois",
+    pay: "Tanda dah bayar",
+    done: "Siap",
+    finish: "Tanda dah siap",
+    empty: "Data ni contoh je. Tekan mana-mana untuk cuba."
+  }
+};
+
 /**
  * A small sample system the visitor can tap through. It is here to show one
  * idea: do one thing (take a payment, sell an item, finish a job) and every
@@ -88,14 +158,20 @@ const ALERT_DOTS: Record<DemoAlert["tone"], string> = {
  * - The screens inside the frames are always light, like a screenshot. Only
  *   the controls around them follow the site's dark mode.
  */
-export function BusinessOsDemo() {
-  const [state, dispatch] = useReducer(reduceDemo, "shop", startDemo);
+export function BusinessOsDemo({ locale = "en" }: { locale?: Locale }) {
+  const copy = demoCopy[locale];
+  const presets = getDemoPresets(locale);
+  const [state, dispatch] = useReducer(
+    (current: DemoState, action: DemoAction) => reduceDemo(current, action, locale),
+    "shop" as BusinessId,
+    (business) => startDemo(business, locale),
+  );
   const [view, setView] = useState<View>("phone");
   const [tab, setTab] = useState<TabId>("today");
   // A dot on the Today tab: something there changed while you were elsewhere.
   const [todayChanged, setTodayChanged] = useState(false);
 
-  const preset = DEMO_PRESETS[state.business];
+  const preset = presets[state.business];
 
   const act = (action: DemoAction) => {
     dispatch(action);
@@ -123,52 +199,54 @@ export function BusinessOsDemo() {
   };
 
   return (
-    <section aria-label="A sample system you can try">
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-        <Choice legend="I run a">
-          {BUSINESS_IDS.map((id) => (
-            <ChoiceButton
-              key={id}
-              icon={BUSINESS_ICONS[id]}
-              pressed={state.business === id}
-              onClick={() => start(id)}
-            >
-              {DEMO_PRESETS[id].label}
+    <DemoLocale.Provider value={locale}>
+      <section aria-label={copy.label}>
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+          <Choice legend={copy.business}>
+            {BUSINESS_IDS.map((id) => (
+              <ChoiceButton
+                key={id}
+                icon={BUSINESS_ICONS[id]}
+                pressed={state.business === id}
+                onClick={() => start(id)}
+              >
+                {presets[id].label}
+              </ChoiceButton>
+            ))}
+          </Choice>
+          <Choice legend={copy.device}>
+            <ChoiceButton icon={Smartphone} pressed={view === "phone"} onClick={() => setView("phone")}>
+              {copy.phone}
             </ChoiceButton>
-          ))}
-        </Choice>
-        <Choice legend="Show it on a">
-          <ChoiceButton icon={Smartphone} pressed={view === "phone"} onClick={() => setView("phone")}>
-            Phone
-          </ChoiceButton>
-          <ChoiceButton icon={Monitor} pressed={view === "computer"} onClick={() => setView("computer")}>
-            Computer
-          </ChoiceButton>
-        </Choice>
-      </div>
-
-      <div
-        className="mt-4 bg-(--surface)"
-      >
-        <div className="on-dark flex flex-wrap items-center justify-between gap-x-4 gap-y-1 bg-(--ink) px-4 py-2 text-(--paper)">
-          <p className="py-1 text-base leading-snug">
-            <span className="font-medium">Try this:</span> {preset.hint}
-          </p>
-          <button
-            type="button"
-            onClick={() => start(state.business)}
-            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-base font-medium underline-offset-4 hover:underline"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            Start again
-          </button>
+            <ChoiceButton icon={Monitor} pressed={view === "computer"} onClick={() => setView("computer")}>
+              {copy.computer}
+            </ChoiceButton>
+          </Choice>
         </div>
 
-        <div className="p-3 sm:p-6">
-          {view === "phone" ? <PhoneFrame {...screen} /> : <ComputerFrame {...screen} />}
+        <div
+          className="mt-4 bg-(--surface)"
+        >
+          <div className="on-dark flex flex-wrap items-center justify-between gap-x-4 gap-y-1 bg-(--ink) px-4 py-2 text-(--paper)">
+            <p className="py-1 text-base leading-snug">
+              <span className="font-medium">{copy.try}</span> {preset.hint}
+            </p>
+            <button
+              type="button"
+              onClick={() => start(state.business)}
+              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-base font-medium underline-offset-4 hover:underline"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              {copy.reset}
+            </button>
+          </div>
+
+          <div className="p-3 sm:p-6">
+            {view === "phone" ? <PhoneFrame {...screen} /> : <ComputerFrame {...screen} />}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </DemoLocale.Provider>
   );
 }
 
@@ -263,8 +341,10 @@ function PhoneFrame(props: ScreenProps) {
 }
 
 function ComputerFrame(props: ScreenProps) {
+  const locale = useContext(DemoLocale);
+  const copy = demoCopy[locale];
   const { state, preset, tab, todayChanged, openTab } = props;
-  const alerts = getAlerts(state);
+  const alerts = getAlerts(state, locale);
 
   // `@container`: where the frame is narrow (a phone), the side menu folds down
   // to icons instead of the whole screen shrinking until nobody can read it.
@@ -316,9 +396,9 @@ function ComputerFrame(props: ScreenProps) {
           <div className="flex min-h-0 min-w-0 flex-col">
             {/* Always in view, so every tap visibly moves a number. */}
             <div className="grid grid-cols-3 gap-1.5 border-b border-neutral-200 p-2 @lg:gap-2 @lg:p-3">
-              <Figure label="Collected today" value={formatRM(state.collected)} tone="text-emerald-700" />
-              <Figure label="Still to collect" value={formatRM(amountToCollect(state))} tone="text-amber-700" />
-              <Figure label="Needs attention" value={String(alerts.length)} tone="text-neutral-900" />
+              <Figure label={copy.collected} value={formatRM(state.collected)} tone="text-emerald-700" />
+              <Figure label={copy.remaining} value={formatRM(amountToCollect(state))} tone="text-amber-700" />
+              <Figure label={copy.needs} value={String(alerts.length)} tone="text-neutral-900" />
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto p-2 @lg:p-3">
               <Panel {...props} figuresShown />
@@ -355,7 +435,9 @@ function TodayPanel({
   openTab: (tab: TabId) => void;
   figuresShown: boolean;
 }) {
-  const alerts = getAlerts(state);
+  const locale = useContext(DemoLocale);
+  const copy = demoCopy[locale];
+  const alerts = getAlerts(state, locale);
   const toCollect = amountToCollect(state);
   const share = Math.round((state.collected / (state.collected + toCollect || 1)) * 100);
 
@@ -364,7 +446,7 @@ function TodayPanel({
       {!figuresShown && (
         <div className="mb-4 rounded-xl bg-neutral-900 p-4 text-white">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
-            Collected today
+            {copy.collected}
           </p>
           <p className="mt-1 text-3xl font-bold tabular-nums text-emerald-300">
             {formatRM(state.collected)}
@@ -376,17 +458,17 @@ function TodayPanel({
             />
           </div>
           <p className="mt-2 text-xs text-neutral-300">
-            Still to collect{" "}
+            {copy.remaining}{" "}
             <span className="font-bold tabular-nums text-amber-300">{formatRM(toCollect)}</span>
           </p>
         </div>
       )}
 
-      <PanelHeading>Needs attention</PanelHeading>
+      <PanelHeading>{copy.needs}</PanelHeading>
       {alerts.length === 0 ? (
         <p className="flex items-center gap-2 rounded-lg border border-neutral-200 bg-white p-3 text-[13px]">
           <Check className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-          All clear. Nothing needs you right now.
+          {copy.clear}
         </p>
       ) : (
         <ul className="space-y-2">
@@ -410,9 +492,11 @@ function TodayPanel({
 }
 
 function CustomersPanel({ state, preset }: { state: DemoState; preset: DemoPreset }) {
+  const locale = useContext(DemoLocale);
+  const copy = demoCopy[locale];
   return (
     <>
-      <PanelHeading>Customers</PanelHeading>
+      <PanelHeading>{copy.customers}</PanelHeading>
       <ul className="space-y-2">
         {preset.customers.map(({ name, note }) => {
           const owed = amountOwedBy(state, name);
@@ -423,7 +507,7 @@ function CustomersPanel({ state, preset }: { state: DemoState; preset: DemoPrese
               </span>
               <RowText title={name} detail={note} />
               <Tag className={owed > 0 ? STATUS_STYLES.unpaid : STATUS_STYLES.paid}>
-                {owed > 0 ? `Owes ${formatRM(owed)}` : "All paid"}
+                {owed > 0 ? `${locale === "ms" ? "Belum bayar" : "Owes"} ${formatRM(owed)}` : copy.allPaid}
               </Tag>
             </Row>
           );
@@ -442,6 +526,8 @@ function BillsPanel({
   preset: DemoPreset;
   act: Dispatch<DemoAction>;
 }) {
+  const locale = useContext(DemoLocale);
+  const copy = demoCopy[locale];
   return (
     <>
       <PanelHeading>{preset.billsHeading}</PanelHeading>
@@ -450,16 +536,16 @@ function BillsPanel({
           <Row key={bill.id}>
             <RowText title={bill.customer} detail={`${bill.id} · ${bill.detail}`}>
               <span className="font-bold tabular-nums">{formatRM(bill.amount)}</span>
-              <Tag className={STATUS_STYLES[bill.status]}>{STATUS_LABELS[bill.status]}</Tag>
+              <Tag className={STATUS_STYLES[bill.status]}>{(locale === "ms" ? MS_STATUS_LABELS : EN_STATUS_LABELS)[bill.status]}</Tag>
             </RowText>
             {bill.status === "quote" && (
               <ActionButton onClick={() => act({ type: "invoice", billId: bill.id })}>
-                Make invoice
+                {copy.makeBill}
               </ActionButton>
             )}
             {(bill.status === "unpaid" || bill.status === "overdue") && (
               <ActionButton onClick={() => act({ type: "pay", billId: bill.id })}>
-                Mark as paid
+                {copy.pay}
               </ActionButton>
             )}
           </Row>
@@ -478,31 +564,33 @@ function StockPanel({
   preset: DemoPreset;
   act: Dispatch<DemoAction>;
 }) {
+  const locale = useContext(DemoLocale);
+  const copy = demoCopy[locale];
   return (
     <>
-      <PanelHeading>Stock</PanelHeading>
+      <PanelHeading>{copy.stock}</PanelHeading>
       <ul className="space-y-2">
         {state.stock.map((item) => (
           <Row key={item.id}>
             <RowText
               title={item.name}
-              detail={item.price === undefined ? undefined : `${formatRM(item.price)} each`}
+              detail={item.price === undefined ? undefined : `${formatRM(item.price)} ${locale === "ms" ? "seunit" : "each"}`}
             >
               <span className="font-bold tabular-nums">
                 {item.quantity} {preset.stockUnit}
               </span>
-              {isLow(item) && <Tag className={STATUS_STYLES.unpaid}>Running low</Tag>}
+              {isLow(item) && <Tag className={STATUS_STYLES.unpaid}>{copy.low}</Tag>}
             </RowText>
             {item.price === undefined ? (
               <ActionButton onClick={() => act({ type: "restock", stockId: item.id })}>
-                Restock
+                {copy.restock}
               </ActionButton>
             ) : (
               <ActionButton
                 disabled={item.quantity === 0}
                 onClick={() => act({ type: "sell", stockId: item.id })}
               >
-                {item.quantity === 0 ? "Sold out" : "Sell 1"}
+                {item.quantity === 0 ? copy.out : copy.sell}
               </ActionButton>
             )}
           </Row>
@@ -513,20 +601,22 @@ function StockPanel({
 }
 
 function BookingsPanel({ state, act }: { state: DemoState; act: Dispatch<DemoAction> }) {
+  const locale = useContext(DemoLocale);
+  const copy = demoCopy[locale];
   return (
     <>
-      <PanelHeading>Today&apos;s bookings</PanelHeading>
+      <PanelHeading>{copy.bookings}</PanelHeading>
       <ul className="space-y-2">
         {state.bookings.map((booking) => (
           <Row key={booking.id}>
             <span className="w-11 shrink-0 text-[13px] font-bold tabular-nums">{booking.time}</span>
             <RowText title={booking.customer} detail={booking.job}>
               <span className="font-bold tabular-nums">{formatRM(booking.amount)}</span>
-              {booking.done && <Tag className={STATUS_STYLES.paid}>Done</Tag>}
+              {booking.done && <Tag className={STATUS_STYLES.paid}>{copy.done}</Tag>}
             </RowText>
             {!booking.done && (
               <ActionButton onClick={() => act({ type: "finish", bookingId: booking.id })}>
-                Mark done
+                {copy.finish}
               </ActionButton>
             )}
           </Row>
@@ -611,23 +701,29 @@ function Figure({ label, value, tone }: { label: string; value: string; tone: st
 }
 
 function SampleTag() {
+  const locale = useContext(DemoLocale);
+  const copy = demoCopy[locale];
   return (
     <span className="shrink-0 rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] font-semibold text-neutral-600">
-      Sample data
+      {copy.sample}
     </span>
   );
 }
 
 function ChangedDot({ className }: { className: string }) {
+  const locale = useContext(DemoLocale);
+  const copy = demoCopy[locale];
   return (
     <span className={cn("absolute h-2 w-2 rounded-full bg-emerald-500", className)}>
-      <span className="sr-only">updated</span>
+      <span className="sr-only">{copy.updated}</span>
     </span>
   );
 }
 
 /** Says what the last tap changed. Keeps its height so the frame never jumps. */
 function StatusLine({ message }: { message: string | null }) {
+  const locale = useContext(DemoLocale);
+  const copy = demoCopy[locale];
   return (
     <p
       role="status"
@@ -642,7 +738,7 @@ function StatusLine({ message }: { message: string | null }) {
           {message}
         </>
       ) : (
-        "Nothing here is real. Tap anything."
+        copy.empty
       )}
     </p>
   );

@@ -8,11 +8,12 @@ export interface ServiceCardProps {
   price: string;
   target: string;
   description: string;
+  moreLabel?: string;
 }
 
 // One row of the ladder on /services. The whole row is one link, so it can be
 // tapped anywhere.
-export function ServiceCard({ title, href, price, target, description }: ServiceCardProps) {
+export function ServiceCard({ title, href, price, target, description, moreLabel = "See what you get" }: ServiceCardProps) {
   const slug = href.slice(href.lastIndexOf("/") + 1);
 
   return (
@@ -31,7 +32,7 @@ export function ServiceCard({ title, href, price, target, description }: Service
           <p className="rung-price">{price}</p>
         </ServiceMorph>
         <span className="rung-more">
-          See what you get
+          {moreLabel}
           <ArrowRight aria-hidden="true" />
         </span>
       </div>

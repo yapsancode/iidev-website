@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Concept } from "@/lib/concepts";
+import { localePath, type Locale } from "@/lib/locale";
 
 /** The tile shows the first few concepts. All of them are on /concept. */
 const SHOWN = 4;
@@ -20,7 +21,8 @@ const order = (i: number) => ({ "--i": i }) as CSSProperties;
  * only runs while it is on screen. Choosing a line stops the turns for good.
  * With reduced motion the fill never runs, so the tile never moves on its own.
  */
-export function ConceptTile({ concepts: all }: { concepts: Concept[] }) {
+export function ConceptTile({ concepts: all, locale }: { concepts: Concept[]; locale: Locale }) {
+  const ms = locale === "ms";
   const concepts = all.slice(0, SHOWN);
   const [current, setCurrent] = useState(0);
   const [previous, setPrevious] = useState<number | null>(null);
@@ -83,7 +85,7 @@ export function ConceptTile({ concepts: all }: { concepts: Concept[] }) {
         />
 
         {concepts.length > 1 && (
-          <div className="concept-lines" role="group" aria-label="Choose a concept">
+          <div className="concept-lines" role="group" aria-label={ms ? "Pilih konsep" : "Choose a concept"}>
             {concepts.map((item, index) => (
               <button
                 key={item.name}
@@ -133,17 +135,17 @@ export function ConceptTile({ concepts: all }: { concepts: Concept[] }) {
                 data-on={index === current || undefined}
                 aria-hidden={index !== current || undefined}
               >
-                <strong>Concept project. </strong>
+                <strong>{ms ? "Website konsep. " : "Concept project. "}</strong>
                 {item.text}
               </p>
             ))}
           </div>
           <p className="project-links">
             <Link href={main.href} className="link">
-              See this concept
+              {ms ? "Buka konsep ini" : "See this concept"}
             </Link>
-            <Link href="/concept" className="link">
-              See all concepts →
+            <Link href={localePath("/concept", locale)} className="link">
+              {ms ? "Tengok semua konsep →" : "See all concepts →"}
             </Link>
           </p>
         </div>

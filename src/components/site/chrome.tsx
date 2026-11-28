@@ -9,6 +9,8 @@ import {
   WHATSAPP_URL,
 } from "@/lib/site-config";
 import { SiteMotion } from "./SiteMotion";
+import { LanguageSwitch } from "./LanguageSwitch";
+import { localePath, type Locale } from "@/lib/locale";
 
 /** Order within a group of parts that arrive together (see site.css). */
 export const order = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -16,41 +18,42 @@ export const order = (i: number) => ({ "--i": i }) as CSSProperties;
 /* ------------------------------------------------------------------ Top bar */
 
 const BAR_LINKS = [
-  { label: "Work", href: "/#work" },
-  { label: "Prices", href: "/#prices" },
-  { label: "Questions", href: "/#faq" },
-  { label: "Services", href: "/services" },
-  { label: "About", href: "/about" },
+  { en: "Work", ms: "Projek", href: "/#work" },
+  { en: "Prices", ms: "Harga", href: "/#prices" },
+  { en: "Questions", ms: "Soalan", href: "/#faq" },
+  { en: "Services", ms: "Servis", href: "/services" },
+  { en: "About", ms: "Tentang kami", href: "/about" },
 ] as const;
 
 type CurrentPage = "/services" | "/about";
 
-export function SkipLink() {
+export function SkipLink({ locale = "ms" }: { locale?: Locale }) {
   return (
     <a href="#main" className="skip">
-      Skip to content
+      {locale === "ms" ? "Terus ke kandungan" : "Skip to content"}
     </a>
   );
 }
 
-export function SiteBar({ current }: { current?: CurrentPage }) {
+export function SiteBar({ current, locale = "ms" }: { current?: CurrentPage; locale?: Locale }) {
   return (
-    <nav aria-label="Main" className="wrap bar">
-      <Link href="/" className="bar-name">
+    <nav aria-label={locale === "ms" ? "Menu utama" : "Main"} className="wrap bar">
+      <Link href={localePath("/", locale)} className="bar-name">
         {BRAND_NAME}
       </Link>
       <div className="bar-links">
         {BAR_LINKS.map((item) => (
           <Link
             key={item.href}
-            href={item.href}
+            href={localePath(item.href, locale)}
             aria-current={item.href === current ? "page" : undefined}
           >
-            {item.label}
+            {item[locale]}
           </Link>
         ))}
       </div>
-      <BookingButton className="btn">Book a free call</BookingButton>
+      <LanguageSwitch locale={locale} />
+      <BookingButton className="btn" locale={locale}>{locale === "ms" ? "Book call percuma" : "Book a free call"}</BookingButton>
     </nav>
   );
 }
@@ -61,7 +64,7 @@ export function SiteBar({ current }: { current?: CurrentPage }) {
  * `children` is the page's own closing invitation (a heading, a line, the
  * button). Pages with nothing to invite to leave it out.
  */
-export function SiteFooter({ children }: { children?: ReactNode }) {
+export function SiteFooter({ children, locale = "ms" }: { children?: ReactNode; locale?: Locale }) {
   return (
     <footer className="foot on-dark">
       <div className={`wrap cols foot-top${children ? "" : " is-bare"}`}>
@@ -78,19 +81,19 @@ export function SiteFooter({ children }: { children?: ReactNode }) {
           >
             LinkedIn
           </a>
-          <Link href="/services">Services</Link>
-          <Link href="/concept">Concept sites</Link>
-          <Link href="/about">About</Link>
-          <Link href="/privacy">Privacy</Link>
+          <Link href={localePath("/services", locale)}>{locale === "ms" ? "Servis" : "Services"}</Link>
+          <Link href={localePath("/concept", locale)}>{locale === "ms" ? "Website konsep" : "Concept sites"}</Link>
+          <Link href={localePath("/about", locale)}>{locale === "ms" ? "Tentang kami" : "About"}</Link>
+          <Link href={localePath("/privacy", locale)}>{locale === "ms" ? "Privasi" : "Privacy"}</Link>
         </div>
       </div>
 
       <div className="wrap foot-legal">
         <span>
-          © {new Date().getFullYear()} {BRAND_NAME}. IIDEV STUDIO, SSM Reg.
+          © {new Date().getFullYear()} {BRAND_NAME}. IIDEV STUDIO, {locale === "ms" ? "No. SSM" : "SSM Reg."}{" "}
           202603215168 (CA0426006-D)
         </span>
-        <span>Serving service businesses across Malaysia</span>
+        <span>{locale === "ms" ? "Untuk bisnes servis di seluruh Malaysia" : "Serving service businesses across Malaysia"}</span>
       </div>
       <div className="display foot-name" aria-hidden="true">
         {BRAND_NAME}
@@ -102,6 +105,7 @@ export function SiteFooter({ children }: { children?: ReactNode }) {
 /* --------------------------------------------------------------- Whole page */
 
 interface SitePageProps {
+  locale?: Locale;
   /** Marks this page in the top bar. */
   current?: CurrentPage;
   /** The closing invitation, shown at the top of the footer. */
@@ -112,7 +116,7 @@ interface SitePageProps {
 }
 
 /** Every public page except the home page: top bar, content, footer. */
-export function SitePage({ current, invite, jsonLd, children }: SitePageProps) {
+export function SitePage({ current, invite, jsonLd, children, locale = "ms" }: SitePageProps) {
   return (
     <div className="site page">
       {jsonLd && (
@@ -121,10 +125,10 @@ export function SitePage({ current, invite, jsonLd, children }: SitePageProps) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       )}
-      <SkipLink />
-      <SiteBar current={current} />
+      <SkipLink locale={locale} />
+      <SiteBar current={current} locale={locale} />
       <main id="main">{children}</main>
-      <SiteFooter>{invite}</SiteFooter>
+      <SiteFooter locale={locale}>{invite}</SiteFooter>
       <SiteMotion />
     </div>
   );

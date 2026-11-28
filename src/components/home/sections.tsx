@@ -3,8 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { BookingButton } from "@/components/modal/BookingButton";
 import { SiteBar, SiteFooter, SkipLink, order } from "@/components/site/chrome";
-import { CONCEPTS } from "@/lib/concepts";
-import { BRAND_NAME, WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/site-config";
+import { getConcepts } from "@/lib/concepts";
+import { localePath, type Locale } from "@/lib/locale";
+import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/site-config";
+import { homeCopy } from "./copy";
 import { BlankSentence } from "./BlankSentence";
 import { ConceptTile } from "./ConceptTile";
 import { ProcessStack } from "./ProcessStack";
@@ -13,26 +15,26 @@ import { StageVideo } from "./StageVideo";
 
 /* --------------------------------------------------------------------- Hero */
 
-export function HomeHero() {
+type HomeSectionProps = { locale?: Locale };
+
+export function HomeHero({ locale = "ms" }: HomeSectionProps) {
+  const { hero } = homeCopy[locale];
   return (
     <header className="hero">
-      <SkipLink />
-      <SiteBar />
+      <SkipLink locale={locale} />
+      <SiteBar locale={locale} />
 
       <div className="wrap hero-body">
-        <h1 className="display hero-sentence" lang="ms" data-rise>
-          Ada bisnes sendiri, and penat buat manual?
+        <h1 className="display hero-sentence" data-rise>
+          {hero.title}
         </h1>
         <div className="hero-foot">
           <p data-rise style={order(1)}>
-            We’re IIDev Studio, a software studio in Malaysia. We build custom
-            business systems and web apps, and use AI and automation to help
-            teams track enquiries, connect their tools, and spend less time on
-            repetitive work.
+            {hero.intro}
           </p>
           <div className="hero-actions" data-rise style={order(2)}>
-            <a href="#work" className="btn">See what we’ve built</a>
-            <BookingButton className="link link-line">Tell us what you’re working on</BookingButton>
+            <a href="#work" className="btn">{hero.work}</a>
+            <BookingButton locale={locale} className="link link-line">{hero.talk}</BookingButton>
           </div>
         </div>
       </div>
@@ -65,36 +67,34 @@ export interface Project {
   shots: Shot[];
 }
 
-/** A list under the stages, all rows the same size (ProjectReel). */
-const LISTED: Project[] = [
-  {
+export function HomeWork({ locale = "ms" }: HomeSectionProps) {
+  const { work } = homeCopy[locale];
+  const listed: Project[] = [{
     title: "Locum Connect",
-    kind: "Our own project.",
-    text: "A platform where Malaysian doctors find locum shifts, gathered into one list they can filter and search.",
-    links: [{ href: "https://locum-connect.com/", label: "Visit locum-connect.com" }],
+    kind: work.locumKind,
+    text: work.locumText,
+    links: [{ href: "https://locum-connect.com/", label: work.locumLink }],
     shots: [
       {
         kind: "desk",
         src: "/images/locum-connect.png",
         size: [1908, 875],
-        alt: "Home page of Locum Connect, the locum platform for Malaysian doctors",
+        alt: work.locumAlt,
       },
     ],
-  },
-];
+  }];
 
-export function HomeWork() {
   return (
-    <section id="work" aria-label="Work" className="wrap work">
+    <section id="work" aria-label={work.label} className="wrap work">
       <section className="product-work" aria-labelledby="our-products">
-        <h2 id="our-products" className="work-heading">Our products</h2>
+        <h2 id="our-products" className="work-heading">{work.products}</h2>
         <article className="project project-wide">
           <a
             href="https://kerjakit.com"
             target="_blank"
             rel="noopener noreferrer"
             className="project-visual"
-            aria-label="Visit KerjaKit (opens in a new tab)"
+            aria-label={`${work.kerjaKitLink} (${work.newTab})`}
             data-reveal
           >
             <span className="shot shot-desk">
@@ -103,7 +103,7 @@ export function HomeWork() {
                 width={1180}
                 height={1000}
                 sizes="(max-width: 899px) 86vw, 48vw"
-                alt="KerjaKit home page with the headline ‘See which jobs deserve your attention’"
+                alt={work.kerjaKitAlt}
               />
               <StageVideo src="/videos/work/kerjakit-desktop.mp4" />
             </span>
@@ -112,13 +112,11 @@ export function HomeWork() {
             <h3 className="display project-title">KerjaKit</h3>
             <div className="project-body">
               <p>
-                Our AI web app helps job seekers decide where to apply and
-                tailor a résumé using their own experience. It works in English
-                and Malay.
+                {work.kerjaKitSummary}
               </p>
               <p className="project-links">
                 <a href="https://kerjakit.com" target="_blank" rel="noopener noreferrer" className="link">
-                  Visit KerjaKit
+                  {work.kerjaKitLink}
                 </a>
               </p>
             </div>
@@ -127,30 +125,25 @@ export function HomeWork() {
       </section>
 
       <section className="systems-work" aria-labelledby="our-systems">
-        <h2 id="our-systems" className="work-heading">Systems we’ve built</h2>
+        <h2 id="our-systems" className="work-heading">{work.systems}</h2>
         <article className="system-story" data-reveal>
-          <h3 className="display project-title">Post once in WhatsApp</h3>
+          <h3 className="display project-title">{work.tokyoTitle}</h3>
           <p>
-            Tokyo Paradise’s team shares updates and photos on WhatsApp.
-            We built a bot that sends each post to the right Telegram topic.
-            Add <code>#haul</code> to a photo caption and the whole album
-            lands in Daily haul, ready to read.
+            {work.tokyoIntro} <code>#haul</code> {work.tokyoEnd}
           </p>
         </article>
         <article className="system-story" data-reveal>
-          <h3 className="display project-title">Our internal sales system</h3>
+          <h3 className="display project-title">{work.salesTitle}</h3>
           <p>
-            We built one place to track enquiries, follow-ups and replies.
-            A new enquiry alerts us on Telegram. Our AI assistant can look up
-            a prospect and draft a reply for a founder to review and send.
+            {work.salesText}
           </p>
         </article>
       </section>
 
       <section className="additional-work" aria-labelledby="more-work">
-        <h2 id="more-work" className="work-heading">More studio work</h2>
-        <ProjectReel projects={LISTED} />
-        <ConceptTile concepts={CONCEPTS} />
+        <h2 id="more-work" className="work-heading">{work.more}</h2>
+        <ProjectReel projects={listed} newTabLabel={work.newTab} />
+        <ConceptTile concepts={getConcepts(locale)} locale={locale} />
       </section>
     </section>
   );
@@ -158,16 +151,17 @@ export function HomeWork() {
 
 /* ----------------------------------------------------------------- Founders */
 
-export function HomeFounders() {
+export function HomeFounders({ locale = "ms" }: HomeSectionProps) {
+  const { founders } = homeCopy[locale];
   return (
-    <section id="founders" aria-label="Founders" className="wrap cols founders">
+    <section id="founders" aria-label={founders.label} className="wrap cols founders">
       <dl className="founders-facts" data-reveal>
         <div>
-          <dt>Where</dt>
+          <dt>{founders.where}</dt>
           <dd>Malaysia</dd>
         </div>
         <div>
-          <dt>Registered</dt>
+          <dt>{founders.registered}</dt>
           <dd>SSM 202603215168</dd>
         </div>
         <div>
@@ -188,19 +182,15 @@ export function HomeFounders() {
               width={400}
               height={533}
               sizes="180px"
-              alt="Isyraf Afifi, co-founder of IIDev Studio"
+              alt={founders.portrait}
             />
           </span>
-          Isyraf Afifi and Imran Ariff are {BRAND_NAME}. Isyraf looks after
-          the product and is the person you talk to. Imran leads the build.
-          There is no sales team and nothing is outsourced, so the people who
-          hear what your business needs are the people who build your software.
+          {founders.intro}
         </p>
         <p>
-          We’re based in Malaysia. We agree on what the software should do,
-          who will use it and what it will cost before we start building.{" "}
-          <Link href="/about" className="link">
-            More about us
+          {founders.agreement}{" "}
+          <Link href={localePath("/about", locale)} className="link">
+            {founders.link}
           </Link>
         </p>
       </div>
@@ -210,23 +200,22 @@ export function HomeFounders() {
 
 /* -------------------------------------------------------------------- Price */
 
-export function HomePrice() {
+export function HomePrice({ locale = "ms" }: HomeSectionProps) {
+  const { price } = homeCopy[locale];
   return (
     <section id="prices" className="wrap price on-accent">
       <h2 className="display price-sentence">
-        <span data-reveal>A custom business system</span>
+        <span data-reveal>{price.title}</span>
         <span data-reveal style={order(1)}>
-          from <span className="price-figure">RM&nbsp;10,000</span>
+          {price.from} <span className="price-figure">RM&nbsp;10,000</span>
         </span>
       </h2>
       <div className="price-foot">
         <p data-reveal style={order(2)}>
-          Start with the part your team needs, like bookings or invoicing.
-          The price includes the core system and one module. Hosting and
-          upkeep are separate.
+          {price.text}
         </p>
-        <Link href="/services" className="btn" data-reveal style={order(3)}>
-          See services and prices
+        <Link href={localePath("/services", locale)} className="btn" data-reveal style={order(3)}>
+          {price.link}
         </Link>
       </div>
     </section>
@@ -235,31 +224,13 @@ export function HomePrice() {
 
 /* ------------------------------------------------------------------ Process */
 
-const STEPS = [
-  {
-    line: "First we listen.",
-    text: "Show us how your team handles the task today and where it slows down.",
-  },
-  {
-    line: "Then we agree a price.",
-    text: "We agree on the workflow, scope, price and timeline before we build.",
-  },
-  {
-    line: "We build in rounds.",
-    text: "Design and development move in short rounds, with clear points for your feedback.",
-  },
-  {
-    line: "Then we stay.",
-    text: "We handle the launch and remain reachable for updates and whatever comes next.",
-  },
-] as const;
-
-export function HomeProcess() {
+export function HomeProcess({ locale = "ms" }: HomeSectionProps) {
+  const { processTitle, steps } = homeCopy[locale];
   return (
     <section id="process" className="wrap">
-      <h2 className="sr-only">How we work</h2>
+      <h2 className="sr-only">{processTitle}</h2>
       <ol className="process">
-        {STEPS.map((step, index) => (
+        {steps.map((step, index) => (
           <li key={step.line} style={{ "--n": index } as CSSProperties}>
             <h3 className="display" data-reveal>
               {step.line}
@@ -277,44 +248,18 @@ export function HomeProcess() {
 
 /* ---------------------------------------------------------------- Questions */
 
-/**
- * One source of truth: the visible list and the FAQPage JSON-LD are both made
- * from this array, so the structured data can never drift from the page.
- */
-const FAQS = [
-  {
-    q: "What can you build for my team?",
-    a: "We build web apps and systems for work like managing customers, sending quotes and tracking bookings. We can connect tools you already use, automate repeated steps, or add AI where a person can review its work.",
-  },
-  {
-    q: "Can we start with one workflow?",
-    a: "Yes. Bring us one task your team repeats, such as following up on enquiries. We’ll map how it works today and agree on the smallest useful first version.",
-  },
-  {
-    q: "How much does a custom system cost?",
-    a: "Business OS starts at RM 10,000 for the core system and one module. Hosting and upkeep start at RM 200 a month. We confirm the scope and price before work starts.",
-  },
-  {
-    q: "Do you still build websites and help with SEO?",
-    a: "Yes. We build websites for Malaysian businesses and offer search and SEO services. The services page lists the website packages and ongoing search work.",
-  },
-  {
-    q: "How do I get started?",
-    a: `Book a free 15-minute call or message us on WhatsApp at ${WHATSAPP_DISPLAY}. Tell us who does the work, which tools they use and where they lose time.`,
-  },
-];
-
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQS.map((item) => ({
-    "@type": "Question",
-    name: item.q,
-    acceptedAnswer: { "@type": "Answer", text: item.a },
-  })),
-};
-
-export function HomeFaq() {
+export function HomeFaq({ locale = "ms" }: HomeSectionProps) {
+  const { faqTitle, faqs } = homeCopy[locale];
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: locale,
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
   return (
     <section id="faq" className="wrap faq">
       <script
@@ -322,12 +267,12 @@ export function HomeFaq() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <h2 className="display faq-heading" data-reveal>
-        Questions owners ask us
+        {faqTitle}
       </h2>
       {/* Native <details>: every answer is in the HTML and needs no script. */}
       <div className="cols">
         <div className="faq-list">
-          {FAQS.map((item, index) => (
+          {faqs.map((item, index) => (
             <details key={item.q} name="faq" className="faq-item" data-reveal style={order(index)}>
               <summary>
                 {item.q}
@@ -344,27 +289,27 @@ export function HomeFaq() {
 
 /* ------------------------------------------------- The sentence with a blank */
 
-export function HomeContact() {
+export function HomeContact({ locale = "ms" }: HomeSectionProps) {
   return (
-    <section id="contact" aria-label="Message us on WhatsApp" className="wrap blank">
-      <BlankSentence />
+    <section id="contact" aria-label={homeCopy[locale].contact} className="wrap blank">
+      <BlankSentence locale={locale} />
     </section>
   );
 }
 
 /* ------------------------------------------------------------------- Footer */
 
-export function HomeFooter() {
+export function HomeFooter({ locale = "ms" }: HomeSectionProps) {
+  const { close } = homeCopy[locale];
   return (
-    <SiteFooter>
+    <SiteFooter locale={locale}>
       <h2 className="display" data-reveal>
-        Or book a free call
+        {close.title}
       </h2>
       <p data-reveal style={order(1)}>
-        Fifteen minutes. We talk through what is not working, what you
-        need next, and whether we are the right fit.
+        {close.text}
       </p>
-      <BookingButton className="btn">Book a free call</BookingButton>
+      <BookingButton locale={locale} className="btn">{close.button}</BookingButton>
     </SiteFooter>
   );
 }

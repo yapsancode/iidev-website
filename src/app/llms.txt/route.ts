@@ -28,7 +28,7 @@ The studio also builds websites for local businesses.
 - [Growth Retainer](${absoluteUrl("/services/growth-retainer")}): Ongoing monthly SEO — content, technical fixes, rank tracking, and plain-language reporting. RM 1,000–2,000 per month.
 
 ## Key pages
-- [Home](${SITE_URL}): Overview of what we do and who we help.
+- [Bahasa Melayu](${SITE_URL}) · [English](${absoluteUrl("/en")}). The main site opens in Malay. Each marketing page links to its equivalent in the other language.
 - [Services & pricing](${absoluteUrl("/services")}): Custom systems, web apps, AI, automation, websites and SEO.
 - [About](${absoluteUrl("/about")}): The studio, the founders, and how we work.
 - [FAQ](${absoluteUrl("/#faq")}): Common questions about working with the studio.
