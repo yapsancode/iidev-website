@@ -52,9 +52,9 @@ export const CONCEPTS: Concept[] = [
   {
     name: "Halus",
     trade: "Product brand",
-    text: "A Japanese-style kitchen knife brand. It is not a real brand and not a client. The knife turns in 3D, a kitchen can type its name and see it etched on the blade, and the WhatsApp button writes the order.",
-    links: [{ href: "/concept/halus", label: "See the concept" }],
+    text: "A 3D study of a 210 mm gyuto for Halus, our fictional kitchen knife brand. Drag to rotate the knife or zoom in to see the grain of its wooden handle.",
+    links: [{ href: "/concept/halus", label: "Explore the knife in 3D" }],
     shot: "/images/work/halus-phone.png",
-    alt: "The Halus concept on a phone: a close view of a steel knife blade, the name Halus, and an Order on WhatsApp button",
+    alt: "The Halus gyuto with a satin steel blade and an eight-sided wooden handle",
   },
 ];
