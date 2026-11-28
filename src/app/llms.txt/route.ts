@@ -17,7 +17,7 @@ Isyraf Afifi (Co-Founder & Product) and Imran Ariff (Co-Founder & Tech Lead) wor
 ## Software services
 - [Business OS](${absoluteUrl("/services/business-os")}) is a custom business system. Clients choose modules for sales, invoicing, inventory, bookings or reporting. The core is RM 6,000 and modules start at RM 4,000 each. The smallest build starts at RM 10,000. Hosting and upkeep start at RM 200 per month. The MyInvois module is planned.
 - [Web apps, AI and automation](${absoluteUrl("/services")}) projects are scoped around the team's workflow. The studio's own enquiry form logs leads in a sales dashboard and alerts the founders on Telegram. AI can help draft a follow-up for a founder to review.
-- For Tokyo Paradise, IIDev Studio built a bot that copies team updates and photos from WhatsApp to the matching Telegram topic.
+- IIDev Studio built a bot that copies team updates and photos from WhatsApp to the matching Telegram topic.
 - [KerjaKit](https://kerjakit.com) is IIDev Studio's own AI product. It helps job seekers compare roles with their experience and prepare résumés in English or Malay.
 
 ## Website and SEO services
