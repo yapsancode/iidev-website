@@ -17,10 +17,11 @@ Isyraf Afifi (Co-Founder & Product) and Imran Ariff (Co-Founder & Tech Lead) wor
 ## Software services
 - [Business OS](${absoluteUrl("/services/business-os")}) is a custom business system. Clients choose modules for sales, invoicing, inventory, bookings or reporting. The core is RM 6,000 and modules start at RM 4,000 each. The smallest build starts at RM 10,000. Hosting and upkeep start at RM 200 per month. The MyInvois module is planned.
 - [Web apps, AI and automation](${absoluteUrl("/services")}) projects are scoped around the team's workflow. The studio's own enquiry form logs leads in a sales dashboard and alerts the founders on Telegram. AI can help draft a follow-up for a founder to review.
+- For Tokyo Paradise, IIDev Studio built a bot that copies team updates and photos from WhatsApp to the matching Telegram topic.
 - [KerjaKit](https://kerjakit.com) is IIDev Studio's own AI product. It helps job seekers compare roles with their experience and prepare résumés in English or Malay.
 
 ## Website and SEO services
-The studio also builds websites for local businesses. [Klinik Mekar](https://klinikmekar.com), a 24-hour clinic in Serdang, is a client website with WhatsApp booking.
+The studio also builds websites for local businesses.
 - [Website Audit](${absoluteUrl("/services/website-audit")}): A paid review of your website and Google presence with a prioritised fix list. RM 500, credited back in full if you start a project with us within 30 days.
 - [Web Presence](${absoluteUrl("/services/web-presence")}): Get your business online properly — a fast, credible, SEO-ready website you fully own. One-time, RM 1,000–3,000.
 - [Search-Ready Website](${absoluteUrl("/services/search-ready")}): A website built to be found on Google — keyword research, on-page SEO, and Google Business Profile setup. One-time, RM 3,000–6,000.

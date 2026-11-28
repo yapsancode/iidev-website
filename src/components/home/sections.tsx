@@ -68,26 +68,6 @@ export interface Project {
 /** A list under the stages, all rows the same size (ProjectReel). */
 const LISTED: Project[] = [
   {
-    title: "Klinik Mekar 24 Jam",
-    kind: "Client website.",
-    text: "A 24-hour clinic in Serdang. We built seven pages and a booking button that opens WhatsApp with the patient's first message already written. Live since October 2025.",
-    links: [{ href: "https://klinikmekar.com", label: "Visit klinikmekar.com" }],
-    shots: [
-      {
-        kind: "desk",
-        src: "/images/work/klinik-mekar-desktop.png",
-        size: [1180, 1000],
-        alt: "Home page of the Klinik Mekar website, with buttons to book an appointment, find doctors and call for an emergency",
-      },
-      {
-        kind: "phone",
-        src: "/images/work/klinik-mekar-phone.png",
-        size: [500, 1000],
-        alt: "The Klinik Mekar website on a phone",
-      },
-    ],
-  },
-  {
     title: "Locum Connect",
     kind: "Our own project.",
     text: "A platform where Malaysian doctors find locum shifts, gathered into one list they can filter and search.",
@@ -148,6 +128,15 @@ export function HomeWork() {
 
       <section className="systems-work" aria-labelledby="our-systems">
         <h2 id="our-systems" className="work-heading">Systems we’ve built</h2>
+        <article className="system-story" data-reveal>
+          <h3 className="display project-title">Post once in WhatsApp</h3>
+          <p>
+            Tokyo Paradise’s team shares updates and photos on WhatsApp.
+            We built a bot that sends each post to the right Telegram topic.
+            Add <code>#haul</code> to a photo caption and the whole album
+            lands in Daily haul, ready to read.
+          </p>
+        </article>
         <article className="system-story" data-reveal>
           <h3 className="display project-title">Our internal sales system</h3>
           <p>

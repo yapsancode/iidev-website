@@ -15,12 +15,6 @@ export const projects: Project[] = [
     link: "https://locum-connect.com/"
   },
   {
-    title: "Klinik Mekar Website",
-    category: "Healthcare Website",
-    image: "/images/klinik-mekar-landingpage.png",
-    link: "https://klinikmekar.com"
-  },
-  {
     title: "KerjaKit",
     category: "Web App",
     image: "/images/kerjakit.png",

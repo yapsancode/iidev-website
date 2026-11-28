@@ -146,8 +146,12 @@ export default function ServicesPage() {
             experience and helps them prepare a résumé in English or Malay.
           </p>
           <p>
-            Other jobs need two tools to talk to each other. Our own enquiry
-            form saves leads to our sales dashboard and alerts us on Telegram.
+            At Tokyo Paradise, staff post updates and photos in WhatsApp.
+            We built a bot that copies each team’s posts into its Telegram topic,
+            so staff only have to post once.
+          </p>
+          <p>
+            Our own enquiry form saves leads to our sales dashboard and alerts us on Telegram.
             A founder can use AI to draft a follow-up and review it before sending.
             We scope custom app and automation projects around the steps you need.
           </p>
@@ -165,14 +169,9 @@ export default function ServicesPage() {
           </div>
           <div className="part-body">
             <p>
-              We also build websites for customers looking for a local business.
-              For Klinik Mekar, a 24-hour clinic in Serdang, we built a site
-              where patients can find a doctor and start a booking on WhatsApp.
+              We build websites that help local customers find your business,
+              see what you offer and get in touch.
             </p>
-            <a href="https://klinikmekar.com" className="link link-line">
-              Visit Klinik Mekar
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
           </div>
         </div>
         <div className="ladder">
