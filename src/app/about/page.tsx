@@ -7,15 +7,16 @@ import { BookingButton } from "@/components/modal/BookingButton";
 import { SitePage, order } from "@/components/site/chrome";
 import { ORGANIZATION_ID, SITE_URL, absoluteUrl } from "@/lib/site-config";
 
+const aboutDescription =
+  "Meet the two founders at IIDev Studio, the Malaysian software studio behind KerjaKit. We build custom business systems and web apps and help teams automate routine work.";
+
 export const metadata: Metadata = {
-  title: "About — A Founder-Led Web & SEO Studio in Malaysia",
-  description:
-    "IIDev Studio is a two-person, founder-led web design and SEO studio in Malaysia. We build fast, search-ready websites that bring local service businesses more calls and bookings.",
+  title: "About Our Software Studio in Malaysia",
+  description: aboutDescription,
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About IIDev Studio",
-    description:
-      "A two-person, founder-led web design and SEO studio in Malaysia. We build fast, search-ready websites that bring local service businesses more calls and bookings.",
+    description: aboutDescription,
     url: "/about",
     type: "website",
     images: ["/opengraph-image"],
@@ -23,10 +24,10 @@ export const metadata: Metadata = {
 };
 
 const beliefs = [
-  "Founder-led, no outsourcing. The people you meet are the people who build your site.",
-  "Performance isn't an upsell. Fast loading and mobile-first are how every site starts — not an add-on.",
-  "Honest about SEO. We can't promise a #1 ranking, and we won't pretend otherwise. We build the strongest foundation and tell you the truth.",
-  "We don't vanish after launch. We stay reachable for the fixes and tweaks that come up months later.",
+  "Start with the people doing the work. Walk us through the job and show us where you lose time.",
+  "Start small. A tool that handles one job well gives your team something to try before you invest in the next piece.",
+  "Keep a person involved where judgement matters. Our own sales tool can draft a message, and a founder reviews and sends it.",
+  "Stay reachable after launch. You can come back to the people who built the software when something needs to change.",
 ];
 
 const jsonLd = {
@@ -37,8 +38,7 @@ const jsonLd = {
       "@id": absoluteUrl("/about#webpage"),
       url: absoluteUrl("/about"),
       name: "About IIDev Studio",
-      description:
-        "IIDev Studio is a two-person, founder-led web design and SEO studio in Malaysia, building fast, search-ready websites for local service businesses.",
+      description: aboutDescription,
       about: { "@id": ORGANIZATION_ID },
       isPartOf: { "@id": ORGANIZATION_ID },
     },
@@ -98,17 +98,14 @@ export default function AboutPage() {
         <div className="page-foot">
           <div className="page-lead">
             <p>
-              IIDev Studio is a Malaysian web design and SEO studio. We build
-              fast, search-ready websites for local service businesses —
-              clinics, restaurants, consultants, contractors, and retailers —
-              that need a website which actually brings in customers, not one
-              that just sits there looking nice.
+              We&apos;re Isyraf and Imran, the founders of IIDev Studio in Malaysia.
+              We build custom business systems and web apps. You work directly
+              with us from the first conversation through to handover.
             </p>
             <p>
-              We&apos;re a two-person, founder-led team, and we keep it that way
-              on purpose. When you work with us, you deal directly with the
-              people writing your code and shaping your strategy — never an
-              account manager passing notes to a team you&apos;ll never meet.
+              Our own sales system started with a simple need. When an enquiry
+              comes through this site, it goes into our dashboard and alerts us
+              on Telegram so we can follow up.
             </p>
           </div>
         </div>
@@ -123,13 +120,14 @@ export default function AboutPage() {
         </div>
         <div className="part-body" data-reveal style={order(1)}>
           <p>
-            At our core, we do three things well: get your business online
-            properly, get it found on Google, and keep it growing month after
-            month. Whether you&apos;re starting from nothing or fixing a site that
-            never brought in a single lead, we build around one question — will
-            this bring you more calls, bookings, and customers? And once
-            you&apos;re online and growing, we build the systems to run it day to
-            day — customers, invoicing, and inventory, all in one place.
+            We build tools for the work that falls between a team&apos;s spreadsheets,
+            inbox and existing software. That could mean tracking a booking, moving
+            an enquiry into a sales queue or using AI to draft a follow-up.
+          </p>
+          <p>
+            We also build products of our own. KerjaKit, our AI web app for job
+            seekers, compares a job posting with your experience so you can decide
+            whether to apply and prepare a résumé in English or Malay.
           </p>
           <Link href="/services" className="link link-line">
             See how we can help
@@ -163,10 +161,9 @@ export default function AboutPage() {
         </div>
         <div className="part-body" data-reveal style={order(1)}>
           <p>
-            We focus on Malaysian service businesses, because we understand the
-            local market, the customers, and how they search. That said, we&apos;re
-            open to working with clients further afield when the project is a
-            good fit.
+            We work with Malaysian businesses and consider projects further afield.
+            If your team is piecing together the same information every week,
+            bring an example. That gives us a place to start.
           </p>
         </div>
       </section>

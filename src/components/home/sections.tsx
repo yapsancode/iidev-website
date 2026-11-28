@@ -1,4 +1,4 @@
-import { Fragment, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { BookingButton } from "@/components/modal/BookingButton";
@@ -9,7 +9,6 @@ import { BlankSentence } from "./BlankSentence";
 import { ConceptTile } from "./ConceptTile";
 import { ProcessStack } from "./ProcessStack";
 import { ProjectReel } from "./ProjectReel";
-import { SEARCH_FORM_ID, SearchSlot } from "./SearchSlot";
 import { StageVideo } from "./StageVideo";
 
 /* --------------------------------------------------------------------- Hero */
@@ -21,38 +20,20 @@ export function HomeHero() {
       <SiteBar />
 
       <div className="wrap hero-body">
-        {/* The search box belongs to this form through its `form` attribute,
-            so the heading holds only text and the box itself. */}
-        <form
-          id={SEARCH_FORM_ID}
-          action="https://www.google.com/search"
-          method="get"
-          target="_blank"
-          rel="noopener noreferrer"
-        />
-        <h1 className="display hero-sentence lines">
-          <span className="line">
-            <span data-line style={order(0)}>
-              They search <SearchSlot />
-            </span>
-          </span>
-          <span className="line">
-            <span data-line style={order(1)}>
-              They find you.
-            </span>
-          </span>
+        <h1 className="display hero-sentence" data-rise>
+          What still runs on spreadsheets and follow-up messages?
         </h1>
-
         <div className="hero-foot">
-          <p data-rise style={order(0)}>
-            {BRAND_NAME} builds websites for Malaysian service businesses,
-            made to be found on Google and to turn a search into a call, a
-            booking or a WhatsApp message.
+          <p data-rise style={order(1)}>
+            We’re IIDev Studio, a software studio in Malaysia. We build custom
+            business systems and web apps, and use AI and automation to help
+            teams track enquiries, connect their tools, and spend less time on
+            repetitive work.
           </p>
-          <p className="hero-hint" data-rise style={order(1)}>
-            Try it. Type what your customers would search and press Enter.
-            Google opens in a new tab, so you can see who they find today.
-          </p>
+          <div className="hero-actions" data-rise style={order(2)}>
+            <a href="#work" className="btn">See what we’ve built</a>
+            <BookingButton className="link link-line">Tell us what you’re working on</BookingButton>
+          </div>
         </div>
       </div>
     </header>
@@ -66,10 +47,6 @@ export interface Shot {
   src: string;
   size: [number, number];
   alt: string;
-  /** Only the stages use it. The list (ProjectReel) sizes its own pictures. */
-  sizes?: string;
-  /** A silent recording of the same page scrolling, played over the picture. */
-  video?: string;
 }
 
 interface ProjectLink {
@@ -87,26 +64,6 @@ export interface Project {
   links: [ProjectLink, ...ProjectLink[]];
   shots: Shot[];
 }
-
-/** Big stages, with the concept tile standing tall beside them. */
-const STAGED: Project[] = [
-  {
-    title: "KerjaKit",
-    kind: "Our own product.",
-    text: "It helps job seekers decide where to apply and prepare a truthful resume. More than 40 people have registered, and its open-source tool has more than 31 stars on GitHub.",
-    links: [{ href: "https://kerjakit.com", label: "Visit kerjakit.com" }],
-    shots: [
-      {
-        kind: "desk",
-        src: "/images/work/kerjakit-desktop.png",
-        size: [1180, 1000],
-        alt: "Home page of KerjaKit: See which jobs deserve your attention",
-        sizes: "(max-width: 899px) 86vw, 48vw",
-        video: "/videos/work/kerjakit-desktop.mp4",
-      },
-    ],
-  },
-];
 
 /** A list under the stages, all rows the same size (ProjectReel). */
 const LISTED: Project[] = [
@@ -146,72 +103,66 @@ const LISTED: Project[] = [
   },
 ];
 
-/** Our own pages open in the same tab. Other sites open in a new one. */
-const linkProps = (href: string) =>
-  href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
-
 export function HomeWork() {
   return (
     <section id="work" aria-label="Work" className="wrap work">
-      {STAGED.map((project) => {
-        const [main] = project.links;
-        const outside = main.href.startsWith("http");
-        return (
-          <Fragment key={project.title}>
-            <article className="project project-wide">
-              <Link
-                href={main.href}
-                {...linkProps(main.href)}
-                className="project-visual"
-                aria-label={
-                  outside ? `${main.label} (opens in a new tab)` : `${main.label}: ${project.title}`
-                }
-                data-reveal
-              >
-                {project.shots.map((shot) => (
-                  <span key={shot.src} className={`shot shot-${shot.kind}`}>
-                    <Image
-                      src={shot.src}
-                      width={shot.size[0]}
-                      height={shot.size[1]}
-                      sizes={shot.sizes}
-                      alt={shot.alt}
-                    />
-                    {shot.video && <StageVideo src={shot.video} />}
-                  </span>
-                ))}
-              </Link>
+      <section className="product-work" aria-labelledby="our-products">
+        <h2 id="our-products" className="work-heading">Our products</h2>
+        <article className="project project-wide">
+          <a
+            href="https://kerjakit.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="project-visual"
+            aria-label="Visit KerjaKit (opens in a new tab)"
+            data-reveal
+          >
+            <span className="shot shot-desk">
+              <Image
+                src="/images/work/kerjakit-desktop.png"
+                width={1180}
+                height={1000}
+                sizes="(max-width: 899px) 86vw, 48vw"
+                alt="KerjaKit home page with the headline ‘See which jobs deserve your attention’"
+              />
+              <StageVideo src="/videos/work/kerjakit-desktop.mp4" />
+            </span>
+          </a>
+          <div className="project-text" data-reveal>
+            <h3 className="display project-title">KerjaKit</h3>
+            <div className="project-body">
+              <p>
+                Our AI web app helps job seekers decide where to apply and
+                tailor a résumé using their own experience. It works in English
+                and Malay.
+              </p>
+              <p className="project-links">
+                <a href="https://kerjakit.com" target="_blank" rel="noopener noreferrer" className="link">
+                  Visit KerjaKit
+                </a>
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
 
-              <div className="project-text">
-                <h2 className="display project-title" data-reveal style={order(1)}>
-                  {project.title}
-                </h2>
-                <div className="project-body" data-reveal style={order(2)}>
-                  <p>
-                    {project.kind && <strong>{project.kind} </strong>}
-                    {project.text}
-                  </p>
-                  <p className="project-links">
-                    {project.links.map((link) => (
-                      <Link
-                        key={link.href}
-                        href={link.href}
-                        {...linkProps(link.href)}
-                        hrefLang={link.lang}
-                        className="link"
-                      >
-                        {link.label}
-                      </Link>
-                    ))}
-                  </p>
-                </div>
-              </div>
-            </article>
-            <ConceptTile concepts={CONCEPTS} />
-          </Fragment>
-        );
-      })}
-      <ProjectReel projects={LISTED} />
+      <section className="systems-work" aria-labelledby="our-systems">
+        <h2 id="our-systems" className="work-heading">Systems we’ve built</h2>
+        <article className="system-story" data-reveal>
+          <h3 className="display project-title">Our internal sales system</h3>
+          <p>
+            We built one place to track enquiries, follow-ups and replies.
+            A new enquiry alerts us on Telegram. Our AI assistant can look up
+            a prospect and draft a reply for a founder to review and send.
+          </p>
+        </article>
+      </section>
+
+      <section className="additional-work" aria-labelledby="more-work">
+        <h2 id="more-work" className="work-heading">More studio work</h2>
+        <ProjectReel projects={LISTED} />
+        <ConceptTile concepts={CONCEPTS} />
+      </section>
     </section>
   );
 }
@@ -254,13 +205,11 @@ export function HomeFounders() {
           Isyraf Afifi and Imran Ariff are {BRAND_NAME}. Isyraf looks after
           the product and is the person you talk to. Imran leads the build.
           There is no sales team and nothing is outsourced, so the people who
-          hear what your business needs are the people who make your website.
+          hear what your business needs are the people who build your software.
         </p>
         <p>
-          We work with clinics, restaurants, salons, workshops, tuition
-          centres and firms across Malaysia. You see the scope and the price
-          before work starts, and when it is done you own the domain, the
-          hosting and the code.{" "}
+          We’re based in Malaysia. We agree on what the software should do,
+          who will use it and what it will cost before we start building.{" "}
           <Link href="/about" className="link">
             More about us
           </Link>
@@ -276,19 +225,19 @@ export function HomePrice() {
   return (
     <section id="prices" className="wrap price on-accent">
       <h2 className="display price-sentence">
-        <span data-reveal>A proper website</span>
+        <span data-reveal>A custom business system</span>
         <span data-reveal style={order(1)}>
-          from <span className="price-figure">RM&nbsp;1,000</span>
+          from <span className="price-figure">RM&nbsp;10,000</span>
         </span>
       </h2>
       <div className="price-foot">
         <p data-reveal style={order(2)}>
-          One price, paid once, and the site is yours. A site built to be
-          found on Google is RM&nbsp;3,000 to RM&nbsp;6,000. You get a fixed
-          price before any work starts.
+          Start with the part your team needs, like bookings or invoicing.
+          The price includes the core system and one module. Hosting and
+          upkeep are separate.
         </p>
         <Link href="/services" className="btn" data-reveal style={order(3)}>
-          See all prices
+          See services and prices
         </Link>
       </div>
     </section>
@@ -300,11 +249,11 @@ export function HomePrice() {
 const STEPS = [
   {
     line: "First we listen.",
-    text: "We learn how your business works, who you need to reach, and what the site must do.",
+    text: "Show us how your team handles the task today and where it slows down.",
   },
   {
     line: "Then we agree a price.",
-    text: "Pages, scope, price and timeline are settled before the build begins.",
+    text: "We agree on the workflow, scope, price and timeline before we build.",
   },
   {
     line: "We build in rounds.",
@@ -345,28 +294,24 @@ export function HomeProcess() {
  */
 const FAQS = [
   {
-    q: "How much does a website cost in Malaysia?",
-    a: "Most one-time builds fall between RM 1,000 and RM 6,000, depending on the number of pages and how much search work is needed. Ongoing search work is RM 1,000 to RM 2,000 a month. After a short call we confirm a fixed scope and price before work starts. No hourly billing and no surprise fees.",
+    q: "What can you build for my team?",
+    a: "We build web apps and systems for work like managing customers, sending quotes and tracking bookings. We can connect tools you already use, automate repeated steps, or add AI where a person can review its work.",
   },
   {
-    q: "How long does it take to build a website?",
-    a: "It depends on the number of pages and how quickly content and feedback come back. We set the timeline together before any work starts, so you are never left guessing.",
+    q: "Can we start with one workflow?",
+    a: "Yes. Bring us one task your team repeats, such as following up on enquiries. We’ll map how it works today and agree on the smallest useful first version.",
   },
   {
-    q: "Do I own my website, or is it locked to a platform?",
-    a: "You own everything: the domain, the hosting and the code. We do not build on drag-and-drop platforms that lock you in with monthly fees. If you ever decide to work with someone else, you can take the whole site with you.",
+    q: "How much does a custom system cost?",
+    a: "Business OS starts at RM 10,000 for the core system and one module. Hosting and upkeep start at RM 200 a month. We confirm the scope and price before work starts.",
   },
   {
-    q: "Will my website show up on Google?",
-    a: "We build every site to be found: pages planned around what your customers type, fast loading, a layout made for phones, and your Google Business Profile set up properly. We cannot promise a number-one ranking, and you should be careful with anyone who does. We give your site the strongest base we can.",
-  },
-  {
-    q: "I already have a website but it brings no customers. Can you help?",
-    a: "Yes. Usually the site looks fine but was never built to be found, or to turn a visitor into an enquiry. We look at what you have and rebuild the parts that matter, instead of starting from zero when we do not need to.",
+    q: "Do you still build websites and help with SEO?",
+    a: "Yes. We build websites for Malaysian businesses and offer search and SEO services. The services page lists the website packages and ongoing search work.",
   },
   {
     q: "How do I get started?",
-    a: `Book a free 15-minute call, or message us on WhatsApp at ${WHATSAPP_DISPLAY}. We ask a few practical questions about your business and your current site, then recommend the clearest next step.`,
+    a: `Book a free 15-minute call or message us on WhatsApp at ${WHATSAPP_DISPLAY}. Tell us who does the work, which tools they use and where they lose time.`,
   },
 ];
 

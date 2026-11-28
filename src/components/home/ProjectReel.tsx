@@ -120,9 +120,9 @@ export function ProjectReel({ projects }: { projects: Project[] }) {
               }}
             >
               <ReelStage project={project} className="reel-thumb" sizes="40vw" />
-              <h2 className="display reel-title" data-reveal style={order(1)}>
+              <h3 className="display reel-title" data-reveal style={order(1)}>
                 {project.title}
-              </h2>
+              </h3>
               <div className="reel-body" data-reveal style={order(2)}>
                 <p>
                   {project.kind && <strong>{project.kind} </strong>}

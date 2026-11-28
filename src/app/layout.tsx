@@ -38,22 +38,23 @@ const generalSans = localFont({
   variable: "--font-general-sans",
 });
 
+const studioTitle = `${BRAND_NAME} | Custom Software & Automation in Malaysia`;
+const studioDescription =
+  "IIDev Studio builds custom business systems and web apps in Malaysia. We use AI and automation to help teams track enquiries, connect tools, and cut repeat work.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   manifest: "/manifest.webmanifest",
   title: {
-    default: `${BRAND_NAME} | Web Design & SEO for Malaysian Businesses`,
+    default: studioTitle,
     template: `%s | ${BRAND_NAME}`,
   },
-  description:
-    "High-performance websites and SEO for Malaysian service businesses. Built to load fast, rank on Google, and turn visitors into calls and bookings.",
+  description: studioDescription,
   keywords: [
-    "web design malaysia",
-    "website developer malaysia",
-    "seo malaysia",
-    "web development malaysia",
-    "buat website malaysia",
-    "small business website malaysia",
+    "custom business software Malaysia",
+    "web app development Malaysia",
+    "business automation Malaysia",
+    "AI integration Malaysia",
     BRAND_NAME,
   ],
   authors: [{ name: BRAND_NAME }],
@@ -63,9 +64,8 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: `${BRAND_NAME} | Web Design & SEO for Malaysian Businesses`,
-    description:
-      "High-performance websites and SEO for Malaysian service businesses. Built to load fast, rank on Google, and turn visitors into customers.",
+    title: studioTitle,
+    description: studioDescription,
     url: "/",
     siteName: BRAND_NAME,
     locale: "en_MY",
@@ -73,9 +73,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${BRAND_NAME} | Web Design & SEO for Malaysian Businesses`,
-    description:
-      "High-performance websites and SEO for Malaysian service businesses. Built to load fast, rank on Google, and turn visitors into customers.",
+    title: studioTitle,
+    description: studioDescription,
     creator: "@iidevstudio",
   },
   robots: {
@@ -101,8 +100,7 @@ const jsonLd = {
       url: SITE_URL,
       email: CONTACT_EMAIL,
       telephone: WHATSAPP_DISPLAY,
-      description:
-        "IIDev Studio is a Malaysian web design and SEO studio that builds high-performance, conversion-focused websites for local service businesses. Founder-led, two-person team, no outsourcing.",
+      description: studioDescription,
       logo: {
         "@type": "ImageObject",
         url: absoluteUrl("/logo-512.png"),
@@ -140,8 +138,7 @@ const jsonLd = {
       priceRange: "RM 500 – RM 15,000",
       telephone: WHATSAPP_DISPLAY,
       email: CONTACT_EMAIL,
-      description:
-        "Web design and SEO for Malaysian service businesses. High-performance websites built to load fast, rank on Google, and turn visitors into customers.",
+      description: studioDescription,
       address: {
         "@type": "PostalAddress",
         addressCountry: "MY"

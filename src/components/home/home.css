@@ -3,8 +3,6 @@
    (colours, type, button, top bar, footer) is in components/site/site.css;
    the home page root carries both classes: `site home`.
 
-   The idea: a sentence is the layout. Something real sits inside the sentence
-   where a word would be (a search box, a price, a blank to fill in).
    --------------------------------------------------------------------------- */
 
 /* --------------------------------------------------------------------- Hero */
@@ -25,80 +23,8 @@
 }
 
 .home .hero-sentence {
-  font-size: var(--step-display);
-}
-
-.home .lines .line {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
-}
-
-.home .lines [data-line] {
-  display: block;
-}
-
-/* The search box sits in the sentence where the search itself would be said.
-   It is one cap-height tall and scales with the headline. */
-.home .slot {
-  display: inline-block;
-  overflow: hidden;
-  width: 17em;
-  height: 3.5em;
-  margin-left: 0.6em;
-  background: var(--paper);
-  font-family: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.2em;
-  letter-spacing: 0;
-  line-height: 1.2;
-  vertical-align: baseline;
-}
-
-.home .slot-inner {
-  display: flex;
-  height: 100%;
-}
-
-.home .slot input {
-  min-width: 0;
-  flex: 1;
-  padding: 0 0 0 1em;
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  outline-offset: -3px;
-}
-
-.home .slot input::placeholder {
-  color: var(--muted);
-  opacity: 1;
-}
-
-.home .slot button {
-  display: grid;
-  width: 3.5em;
-  flex: none;
-  place-items: center;
-  background: var(--ink);
-  color: var(--paper);
-  cursor: pointer;
-  outline-offset: -3px;
-  transition: background-color var(--t-hover) ease;
-}
-
-.home .slot button:hover {
-  background: var(--accent);
-}
-
-.home .slot button:active svg {
-  transform: scale(0.88);
-}
-
-.home .slot svg {
-  width: 1.25em;
-  height: 1.25em;
-  transition: transform var(--t-press) var(--ease-out);
+  max-width: 17ch;
+  font-size: var(--step-title);
 }
 
 .home .hero-foot {
@@ -110,8 +36,16 @@
   max-width: 46ch;
 }
 
-.home .hero-hint {
-  color: var(--muted);
+.home .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: 8px 20px;
+}
+
+.home .hero-actions button {
+  cursor: pointer;
 }
 
 @media (min-width: 900px) {
@@ -128,30 +62,40 @@
   }
 }
 
-/* Below 900px the box takes a line of its own between the two halves. */
-@media (max-width: 899px) {
-  .home .slot {
-    display: block;
-    width: 100%;
-    height: 56px;
-    margin: 0.22em 0 0.16em;
-    font-size: 1.125rem;
-  }
-
-  .home .slot button {
-    width: 56px;
-  }
-}
-
-/* --------------------------------------------------------------------- Work
-   KerjaKit and the concepts are pictures on flat stages with a short caption
-   under each, sharing a line. The rest of the work follows as a list of rows
-   the same size (Work list, below). */
+/* --------------------------------------------------------------------- Work */
 
 .home .work {
   display: grid;
-  gap: clamp(64px, 8vw, 120px) var(--gap);
+  gap: clamp(48px, 6vw, 96px) var(--gap);
   padding-bottom: var(--section);
+  scroll-margin-top: var(--m);
+}
+
+.home .work-heading {
+  margin-bottom: 20px;
+  font-size: var(--step-mid);
+  font-weight: 600;
+}
+
+.home .additional-work {
+  display: grid;
+  align-items: start;
+  gap: var(--gap);
+}
+
+.home .additional-work .work-heading {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.home .system-story {
+  padding: clamp(24px, 3.4vw, 54px);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.home .system-story p {
+  max-width: 42ch;
 }
 
 .home .project-visual {
@@ -242,12 +186,21 @@
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 
-  .home .project-wide {
+  .home .product-work {
     grid-column: 1 / span 7;
   }
 
-  .home .project-tall {
+  .home .systems-work {
     grid-column: 8 / span 5;
+  }
+
+  .home .additional-work {
+    grid-column: 1 / -1;
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .home .additional-work .reel {
+    grid-column: auto;
   }
 }
 
@@ -947,10 +900,6 @@
    or with reduced motion, everything is simply visible. The reveal of parts as
    they scroll in is shared (site.css); these are the home page's own moves. */
 
-@keyframes home-line-up {
-  from { transform: translateY(105%); }
-}
-
 @keyframes home-rise {
   from {
     opacity: 0;
@@ -959,12 +908,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* The one loud moment: each line of the headline rises from its baseline. */
-  .home .hero .lines [data-line] {
-    animation: home-line-up 900ms var(--ease-out) backwards;
-    animation-delay: calc(var(--i, 0) * 110ms + 150ms);
-  }
-
   .home [data-rise] {
     animation: home-rise 800ms var(--ease-out) backwards;
     animation-delay: calc(var(--i, 0) * 90ms + 520ms);

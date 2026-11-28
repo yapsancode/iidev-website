@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 // Route segment config
 export const alt =
-  "IIDev Studio — Web Design & SEO for Malaysian businesses";
+  "IIDev Studio — Custom business systems, web apps, AI and automation in Malaysia";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -54,7 +54,7 @@ export default function OpengraphImage() {
               maxWidth: 950,
             }}
           >
-            High-performance websites that bring in customers.
+            Custom business systems and web apps.
           </div>
           <div
             style={{
@@ -64,7 +64,7 @@ export default function OpengraphImage() {
               marginTop: 28,
             }}
           >
-            Web design &amp; SEO for Malaysian service businesses.
+            A software studio in Malaysia working with AI and automation.
           </div>
         </div>
 

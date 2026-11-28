@@ -8,15 +8,16 @@ import { SitePage } from "@/components/site/chrome";
 import { ServiceMorph } from "@/components/ui/ServiceMorph";
 import { SITE_URL, absoluteUrl } from "@/lib/site-config";
 
+const servicesDescription =
+  "Custom business systems, web apps, AI and workflow automation for Malaysian teams. Explore Business OS from RM 10,000, plus website and SEO services.";
+
 export const metadata: Metadata = {
-  title: "Services & Pricing — Web Design & SEO for Malaysian Businesses",
-  description:
-    "Web design and SEO for Malaysian businesses: get online (RM 1k–3k), get found on Google (RM 3k–6k), grow every month with an SEO retainer, or run your whole business on a custom system (Business OS, RM 10k onwards).",
+  title: "Services & Pricing for Custom Software and Automation",
+  description: servicesDescription,
   alternates: { canonical: "/services" },
   openGraph: {
     title: "Services & Pricing | IIDev Studio",
-    description:
-      "Web design and SEO for Malaysian businesses: get online, get found on Google, grow monthly with an SEO retainer, or run your business on a custom system.",
+    description: servicesDescription,
     url: "/services",
     type: "website",
     images: ["/opengraph-image"],
@@ -24,6 +25,14 @@ export const metadata: Metadata = {
 };
 
 const tiers = [
+  {
+    title: "Website Audit",
+    price: "RM 500",
+    target: "One-time",
+    description:
+      "Get a prioritised fix list for your website and Google presence. We credit the full fee if you start a project with us within 30 days.",
+    href: "/services/website-audit",
+  },
   {
     title: "Web Presence",
     price: "RM 1,000 – 3,000",
@@ -77,8 +86,8 @@ export default function ServicesPage() {
       invite={
         <>
           <p>
-            Not sure which one fits? Book a free 15-minute call — no pitch,
-            just clarity.
+            Bring a task your team does by hand. On a free 15-minute call,
+            we’ll look at the steps together and discuss what we could build.
           </p>
           <BookingButton className="btn">Book a Free Call</BookingButton>
         </>
@@ -86,51 +95,22 @@ export default function ServicesPage() {
     >
       <header className="wrap page-head">
         <div>
-          <p className="page-kicker">What we offer</p>
+          <p className="page-kicker">Services &amp; pricing</p>
           <h1 className="display page-title">
-            How we <br />can help.
+            Software for your business.
           </h1>
         </div>
         <div className="page-foot">
           <p className="page-lead">
-            Each package is built for a specific stage of business growth. Pick
-            the one that matches where you are right now.
+            We build custom business systems and web apps, connect the tools
+            your team uses, and use AI to help with repetitive work.
           </p>
         </div>
       </header>
 
       <div className="ladder">
-        {/* Start here — Website Audit */}
-        <Link href="/services/website-audit" className="rung is-start">
-          <p className="rung-kind">Start here</p>
-          <div className="rung-main">
-            <h2 className="display rung-title">
-              Not sure where you stand? Get a Website Audit.
-            </h2>
-            <p className="rung-text">
-              We review your site and Google presence, then send a
-              prioritised fix list — a straight answer on what's costing you
-              leads, before you spend on a rebuild.
-            </p>
-          </div>
-          <div className="rung-side">
-            <ServiceMorph slug="website-audit" part="price">
-              <p className="rung-price">RM 500 · credited back if you hire us</p>
-            </ServiceMorph>
-            <span className="rung-more">
-              See how it works
-              <ArrowRight aria-hidden="true" />
-            </span>
-          </div>
-        </Link>
-
-        {tiers.map((tier) => (
-          <ServiceCard key={tier.title} {...tier} />
-        ))}
-
-        {/* Flagship — Business OS */}
         <Link href="/services/business-os" className="rung on-accent">
-          <p className="rung-kind">Flagship</p>
+          <p className="rung-kind">Custom business systems</p>
           <div className="rung-main">
             <h2 className="display rung-title">
               <ServiceMorph slug="business-os" part="title">
@@ -138,10 +118,9 @@ export default function ServicesPage() {
               </ServiceMorph>
             </h2>
             <p className="rung-text">
-              Still running on spreadsheets, WhatsApp, and gut feel? We build
-              a custom system around how your business actually works —
-              customer tracking, invoicing, inventory, and bookings, all in
-              one place.
+              Choose the part of your business you want to bring into one
+              place, such as sales, invoicing, bookings or stock. We build
+              that module around how your staff work. You can add more later.
             </p>
           </div>
           <div className="rung-side">
@@ -155,6 +134,53 @@ export default function ServicesPage() {
           </div>
         </Link>
       </div>
+
+      <section className="wrap cols part">
+        <div className="part-head">
+          <h2 className="display">Web apps, AI and automation</h2>
+        </div>
+        <div className="part-body">
+          <p>
+            Some jobs need an app of their own. KerjaKit is one we built and
+            run at IIDev Studio. It compares job postings with a person’s
+            experience and helps them prepare a résumé in English or Malay.
+          </p>
+          <p>
+            Other jobs need two tools to talk to each other. Our own enquiry
+            form saves leads to our sales dashboard and alerts us on Telegram.
+            A founder can use AI to draft a follow-up and review it before sending.
+            We scope custom app and automation projects around the steps you need.
+          </p>
+          <a href="https://kerjakit.com" className="link link-line">
+            Explore KerjaKit
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="website-services">
+        <div className="wrap cols part">
+          <div className="part-head">
+            <h2 className="display" id="website-services">Websites and SEO</h2>
+          </div>
+          <div className="part-body">
+            <p>
+              We also build websites for customers looking for a local business.
+              For Klinik Mekar, a 24-hour clinic in Serdang, we built a site
+              where patients can find a doctor and start a booking on WhatsApp.
+            </p>
+            <a href="https://klinikmekar.com" className="link link-line">
+              Visit Klinik Mekar
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+        <div className="ladder">
+          {tiers.map((tier) => (
+            <ServiceCard key={tier.title} {...tier} />
+          ))}
+        </div>
+      </section>
     </SitePage>
   );
 }

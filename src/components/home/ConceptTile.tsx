@@ -113,7 +113,7 @@ export function ConceptTile({ concepts: all }: { concepts: Concept[] }) {
       </div>
 
       <div className="project-text">
-        <h2 className="display project-title concept-swap" data-reveal style={order(1)}>
+        <h3 className="display project-title concept-swap" data-reveal style={order(1)}>
           {concepts.map((item, index) => (
             <span
               key={item.name}
@@ -123,7 +123,7 @@ export function ConceptTile({ concepts: all }: { concepts: Concept[] }) {
               {item.name}
             </span>
           ))}
-        </h2>
+        </h3>
         <div className="project-body" data-reveal style={order(2)}>
           {/* Announced only once the visitor picks a concept, never while it turns by itself. */}
           <div className="concept-swap" aria-live={stopped ? "polite" : "off"}>

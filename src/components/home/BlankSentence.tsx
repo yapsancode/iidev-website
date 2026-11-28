@@ -17,7 +17,7 @@ export function BlankSentence() {
     const business = String(new FormData(event.currentTarget).get("text") ?? "").trim();
     if (!business) return;
 
-    const message = `Hi IIDev Studio, I run ${business}. I'd like to talk about my website.`;
+    const message = `Hi IIDev Studio, I run ${business}. I'd like to talk about a project for my team.`;
     window.open(
       `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`,
       "_blank",
@@ -45,8 +45,8 @@ export function BlankSentence() {
         </span>
       </h2>
       <p className="blank-note" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
-        This opens WhatsApp with your first message already written. You reach
-        a founder, not a call centre.
+        This opens WhatsApp with your first message already written. You’ll speak
+        directly with a founder.
       </p>
     </form>
   );
