@@ -88,20 +88,6 @@
   margin: 0;
 }
 
-.home .system-story {
-  padding: clamp(24px, 3.4vw, 54px);
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.home .system-story p {
-  max-width: 42ch;
-}
-
-.home .system-story + .system-story {
-  margin-top: var(--gap);
-}
-
 .home .project-visual {
   position: relative;
   display: block;
@@ -191,11 +177,18 @@
   }
 
   .home .product-work {
-    grid-column: 1 / span 7;
+    grid-column: 1 / -1;
   }
 
-  .home .systems-work {
-    grid-column: 8 / span 5;
+  .home .product-work .project-wide {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: var(--gap);
+  }
+
+  .home .product-work .project-text {
+    margin: 0;
   }
 
   .home .additional-work {

@@ -11,6 +11,7 @@ const pages = [
   ["/services/search-ready", 0.8],
   ["/services/growth-retainer", 0.8],
   ["/services/business-os", 0.8],
+  ["/work/sales-system", 0.7],
   ["/concept", 0.6],
   ["/privacy", 0.2],
 ] as const;

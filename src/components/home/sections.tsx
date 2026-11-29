@@ -12,6 +12,7 @@ import { ConceptTile } from "./ConceptTile";
 import { ProcessStack } from "./ProcessStack";
 import { ProjectReel } from "./ProjectReel";
 import { StageVideo } from "./StageVideo";
+import { SystemsShowcase } from "./SystemsShowcase";
 
 /* --------------------------------------------------------------------- Hero */
 
@@ -124,21 +125,7 @@ export function HomeWork({ locale = "ms" }: HomeSectionProps) {
         </article>
       </section>
 
-      <section className="systems-work" aria-labelledby="our-systems">
-        <h2 id="our-systems" className="work-heading">{work.systems}</h2>
-        <article className="system-story" data-reveal>
-          <h3 className="display project-title">{work.tokyoTitle}</h3>
-          <p>
-            {work.tokyoIntro} <code>#haul</code> {work.tokyoEnd}
-          </p>
-        </article>
-        <article className="system-story" data-reveal>
-          <h3 className="display project-title">{work.salesTitle}</h3>
-          <p>
-            {work.salesText}
-          </p>
-        </article>
-      </section>
+      <SystemsShowcase locale={locale} />
 
       <section className="additional-work" aria-labelledby="more-work">
         <h2 id="more-work" className="work-heading">{work.more}</h2>
